@@ -1,12 +1,10 @@
 package com.example.musicplayer.data
 
 import android.content.ContentResolver
-import android.content.ContentUris
 import android.provider.MediaStore
-import androidx.core.net.toUri
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.IOException
 
 class SongRepository(private val contentResolver: ContentResolver) {
 
@@ -17,6 +15,7 @@ class SongRepository(private val contentResolver: ContentResolver) {
             MediaStore.Audio.Media.ARTIST,
             MediaStore.Audio.Media.ALBUM,
             MediaStore.Audio.Media.ALBUM_ID,
+            MediaStore.Audio.Media.TRACK,
             MediaStore.Audio.Media.DURATION,
         )
         val cursor = contentResolver.query(
@@ -33,6 +32,7 @@ class SongRepository(private val contentResolver: ContentResolver) {
             val artist = it.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
             val album = it.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)
             val albumId = it.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)
+            val track = it.getColumnIndexOrThrow(MediaStore.Audio.Media.TRACK)
             val duration = it.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
 
             buildList {
@@ -43,8 +43,9 @@ class SongRepository(private val contentResolver: ContentResolver) {
                             title = it.getString(title).orEmpty(),
                             artist = it.getString(artist).knownOrNull(),
                             album = it.getString(album).knownOrNull(),
+                            albumId = it.getLong(albumId),
+                            trackNumber = it.getInt(track),
                             durationMs = it.getLong(duration),
-                            artworkUri = ContentUris.withAppendedId(ALBUM_ART_URI, it.getLong(albumId)),
                         )
                     )
                 }
@@ -54,8 +55,4 @@ class SongRepository(private val contentResolver: ContentResolver) {
 
     private fun String?.knownOrNull(): String? =
         takeUnless { it.isNullOrBlank() || it == MediaStore.UNKNOWN_STRING }
-
-    private companion object {
-        val ALBUM_ART_URI = "content://media/external/audio/albumart".toUri()
-    }
 }

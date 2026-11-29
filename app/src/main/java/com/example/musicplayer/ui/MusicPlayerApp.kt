@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -34,8 +35,11 @@ fun MusicPlayerApp(viewModel: PlayerViewModel = viewModel()) {
     val nowPlaying by viewModel.nowPlaying.collectAsStateWithLifecycle()
     val playbackFailed by viewModel.playbackFailed.collectAsStateWithLifecycle()
     var showNowPlaying by rememberSaveable { mutableStateOf(false) }
-    // Kept here so the search survives a visit to the Now Playing screen.
+    // Kept here so tab, open album or artist, search and scroll survive the Now Playing screen.
     var searchQuery by rememberSaveable { mutableStateOf("") }
+    var libraryTab by rememberSaveable { mutableStateOf(LibraryTab.SONGS) }
+    var openGroupKey by rememberSaveable { mutableStateOf<String?>(null) }
+    val libraryStateHolder = rememberSaveableStateHolder()
 
     val snackbarHostState = remember { SnackbarHostState() }
     val errorMessage = stringResource(R.string.playback_error)
@@ -102,8 +106,18 @@ fun MusicPlayerApp(viewModel: PlayerViewModel = viewModel()) {
                 LibraryScreen(
                     state = library,
                     currentMediaId = current?.mediaId,
-                    query = searchQuery,
-                    onQueryChange = { searchQuery = it },
+                    navigation = LibraryNavigation(
+                        tab = libraryTab,
+                        openGroupKey = openGroupKey,
+                        query = searchQuery,
+                        onTabChange = {
+                            libraryTab = it
+                            searchQuery = ""
+                        },
+                        onOpenGroup = { openGroupKey = it },
+                        onQueryChange = { searchQuery = it },
+                    ),
+                    stateHolder = libraryStateHolder,
                     onLoad = viewModel::loadLibrary,
                     onSongClick = viewModel::play,
                     contentPadding = innerPadding,

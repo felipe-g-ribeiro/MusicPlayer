@@ -5,7 +5,7 @@ import java.text.Normalizer
 private val diacritics = Regex("\\p{Mn}+")
 
 /** Drops case and accents, so "solucao" finds "Solução". */
-private fun String.normalized(): String =
+internal fun String.normalized(): String =
     Normalizer.normalize(this, Normalizer.Form.NFD).replace(diacritics, "").lowercase()
 
 /** True if any of [fields] contains [query]. A blank query matches everything. */

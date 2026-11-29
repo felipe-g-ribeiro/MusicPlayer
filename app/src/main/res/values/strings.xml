@@ -24,4 +24,16 @@
     <string name="cd_repeat_off">Repetir desligado</string>
     <string name="cd_repeat_all">Repetindo todas</string>
     <string name="cd_repeat_one">Repetindo uma</string>
+    <string name="tab_songs">Músicas</string>
+    <string name="tab_albums">Álbuns</string>
+    <string name="tab_artists">Artistas</string>
+    <string name="search_albums_hint">Buscar álbum ou artista</string>
+    <string name="search_artists_hint">Buscar artista</string>
+    <string name="unknown_album">Álbum desconhecido</string>
+    <string name="various_artists">Vários artistas</string>
+    <string name="play_all">Tocar tudo</string>
+    <plurals name="song_count">
+        <item quantity="one">%d música</item>
+        <item quantity="other">%d músicas</item>
+    </plurals>
 </resources>
