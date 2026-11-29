@@ -55,10 +55,20 @@ fun MusicPlayerApp(viewModel: PlayerViewModel = viewModel()) {
             topBar = { TopAppBar(title = { Text(stringResource(R.string.library_title)) }) },
             bottomBar = {
                 if (current != null) {
+                    // Read only by the progress bar, so each tick redraws just that.
+                    val position = viewModel.positionMs.collectAsStateWithLifecycle()
                     MiniPlayer(
                         nowPlaying = current,
+                        progress = {
+                            if (current.durationMs > 0) {
+                                (position.value.toFloat() / current.durationMs).coerceIn(0f, 1f)
+                            } else {
+                                0f
+                            }
+                        },
                         onClick = { showNowPlaying = true },
                         onTogglePlayPause = viewModel::togglePlayPause,
+                        onPrevious = viewModel::skipToPrevious,
                         onNext = viewModel::skipToNext,
                     )
                 }
