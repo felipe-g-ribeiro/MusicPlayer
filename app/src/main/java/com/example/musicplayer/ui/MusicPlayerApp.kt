@@ -37,7 +37,7 @@ fun MusicPlayerApp(viewModel: PlayerViewModel = viewModel()) {
     var showNowPlaying by rememberSaveable { mutableStateOf(false) }
     // Kept here so tab, open album or artist, search and scroll survive the Now Playing screen.
     var searchQuery by rememberSaveable { mutableStateOf("") }
-    var libraryTab by rememberSaveable { mutableStateOf(LibraryTab.SONGS) }
+    var libraryTab by rememberSaveable { mutableStateOf(LibraryTab.ALBUMS) }
     var openGroupKey by rememberSaveable { mutableStateOf<String?>(null) }
     val libraryStateHolder = rememberSaveableStateHolder()
 
