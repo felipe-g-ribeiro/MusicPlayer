@@ -34,11 +34,14 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -56,6 +59,9 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.example.musicplayer.R
 import com.example.musicplayer.data.Song
 import com.example.musicplayer.data.matches
+import kotlinx.coroutines.flow.first
+
+private const val PAGE_SIZE = 15
 
 private val audioPermission =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -161,6 +167,18 @@ private fun SearchableSongList(
     val results = remember(songs, query) {
         songs.withIndex().filter { it.value.matches(query) }
     }
+    // The list starts with one page and grows when its last row is reached.
+    var visibleCount by remember(query) { mutableIntStateOf(PAGE_SIZE) }
+    val visibleResults = results.take(visibleCount)
+    LaunchedEffect(listState, query, results.size, visibleCount) {
+        if (visibleCount >= results.size) return@LaunchedEffect
+        snapshotFlow { listState.layoutInfo }.first { layout ->
+            // The item count check skips a layout that predates the current page.
+            layout.totalItemsCount == visibleCount &&
+                layout.visibleItemsInfo.lastOrNull()?.index == visibleCount - 1
+        }
+        visibleCount += PAGE_SIZE
+    }
     fun changeQuery(newQuery: String) {
         onQueryChange(newQuery)
         listState.requestScrollToItem(0)
@@ -201,7 +219,7 @@ private fun SearchableSongList(
             )
         } else {
             LazyColumn(state = listState, modifier = Modifier.weight(1f)) {
-                items(results, key = { it.value.id }) { (index, song) ->
+                items(visibleResults, key = { it.value.id }) { (index, song) ->
                     SongRow(
                         song = song,
                         isCurrent = song.id.toString() == currentMediaId,
