@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.musicplayer.R
+import com.example.musicplayer.ui.theme.CardGradient
 
 /** Floating card with the current song, shown above the library. */
 @Composable
@@ -52,7 +54,7 @@ fun MiniPlayer(
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         shadowElevation = 8.dp,
     ) {
-        Column {
+        Column(Modifier.background(CardGradient)) {
             Row(
                 modifier = Modifier.padding(start = 12.dp, end = 4.dp, top = 12.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,

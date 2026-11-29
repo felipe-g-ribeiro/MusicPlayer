@@ -41,6 +41,8 @@ data class NowPlaying(
     val showPlayButton: Boolean,
     val durationMs: Long,
     val hasNext: Boolean,
+    val shuffleEnabled: Boolean,
+    @Player.RepeatMode val repeatMode: Int,
 )
 
 class PlayerViewModel(application: Application) : AndroidViewModel(application) {
@@ -134,6 +136,21 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
         controller?.seekToNextMediaItem()
     }
 
+    fun toggleShuffle() {
+        controller?.let { it.shuffleModeEnabled = !it.shuffleModeEnabled }
+    }
+
+    /** Off, then all songs, then the current song. */
+    fun cycleRepeatMode() {
+        controller?.let {
+            it.repeatMode = when (it.repeatMode) {
+                Player.REPEAT_MODE_OFF -> Player.REPEAT_MODE_ALL
+                Player.REPEAT_MODE_ALL -> Player.REPEAT_MODE_ONE
+                else -> Player.REPEAT_MODE_OFF
+            }
+        }
+    }
+
     fun seekTo(positionMs: Long) {
         controller?.seekTo(positionMs)
     }
@@ -151,6 +168,8 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
                 showPlayButton = Util.shouldShowPlayButton(player),
                 durationMs = player.duration.coerceAtLeast(0L),
                 hasNext = player.hasNextMediaItem(),
+                shuffleEnabled = player.shuffleModeEnabled,
+                repeatMode = player.repeatMode,
             )
         }
     }

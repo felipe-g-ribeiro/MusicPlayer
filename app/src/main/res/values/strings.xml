@@ -16,4 +16,12 @@
     <string name="cd_previous">Anterior</string>
     <string name="cd_next">Próxima</string>
     <string name="cd_seek">Posição da música</string>
+    <string name="search_hint">Buscar música, artista ou álbum</string>
+    <string name="search_no_results">Nenhum resultado para essa busca.</string>
+    <string name="cd_clear_search">Limpar busca</string>
+    <string name="cd_shuffle_on">Aleatório ligado</string>
+    <string name="cd_shuffle_off">Aleatório desligado</string>
+    <string name="cd_repeat_off">Repetir desligado</string>
+    <string name="cd_repeat_all">Repetindo todas</string>
+    <string name="cd_repeat_one">Repetindo uma</string>
 </resources>
