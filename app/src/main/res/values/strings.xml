@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Music Player</string>
+    <string name="library_title">Suas músicas</string>
+    <string name="permission_rationale">Para listar e tocar suas músicas, o app precisa de acesso aos arquivos de áudio do aparelho.</string>
+    <string name="permission_grant">Permitir acesso</string>
+    <string name="permission_settings">Abrir configurações</string>
+    <string name="library_empty">Nenhuma música encontrada no aparelho.</string>
+    <string name="library_error">Não foi possível carregar suas músicas.</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="unknown_artist">Artista desconhecido</string>
+    <string name="playback_error">Não foi possível tocar esta música.</string>
+    <string name="now_playing">Tocando agora</string>
+    <string name="cd_back">Voltar</string>
+    <string name="cd_play">Tocar</string>
+    <string name="cd_pause">Pausar</string>
+    <string name="cd_previous">Anterior</string>
+    <string name="cd_next">Próxima</string>
+    <string name="cd_seek">Posição da música</string>
+</resources>
